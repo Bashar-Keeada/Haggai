@@ -1,205 +1,53 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Globe, Settings, Users, User } from 'lucide-react';
-import { Button } from '../ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuSeparator,
-} from '../ui/dropdown-menu';
+import { Menu, Globe } from 'lucide-react';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, DropdownMenuItem } from '../ui/dropdown-menu';
 import { useLanguage } from '../../context/LanguageContext';
 
-const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
-  const { language, setLanguage, t, isRTL } = useLanguage();
+const labels = {
+  sv: ['Utbildning','Kalender','Mina sidor','Bli medlem','Om oss','Partners','Ge en gåva','Kontakt','Medlemsområde','Hem','Meny','Byt språk'],
+  en: ['Training','Calendar','My pages','Join us','About us','Partners','Donate','Contact','Members area','Home','Menu','Language'],
+  ar: ['التدريب','التقويم','صفحتي','انضم إلينا','من نحن','الشركاء','تبرع','تواصل معنا','منطقة الأعضاء','الرئيسية','القائمة','اللغة']
+};
+const paths = ['/leader-experience','/kalender','/mina-sidor','/bli-medlem','/om-oss','/partners','/donera','/kontakt','/medlemmar','/'];
 
-  const leaderExpLabel = {
-    sv: 'Leader Experience',
-    en: 'Leader Experience',
-    ar: 'خبرة قادة حجاي'
-  };
-
-  const leadersLabel = {
-    sv: 'Facilitatorer',
-    en: 'Facilitators',
-    ar: 'الميسرين'
-  };
-
-  const donationsLabel = {
-    sv: 'Ge en Gåva',
-    en: 'Donate',
-    ar: 'تبرع'
-  };
-
-  const navLinks = [
-    { path: '/', label: t('nav.home') },
-    { path: '/om-oss', label: t('nav.about') },
-    { path: '/leader-experience', label: leaderExpLabel[language] || 'Leader Experience' },
-    { path: '/partners', label: language === 'sv' ? 'Partners' : language === 'ar' ? 'الشركاء' : 'Partners' },
-    { path: '/kalender', label: t('nav.calendar') },
-    { path: '/bli-medlem', label: t('nav.membership') },
-    { path: '/donera', label: donationsLabel[language] || 'Ge en Gåva' },
-    { path: '/kontakt', label: t('nav.contact') },
-  ];
-
-  const languages = [
-    { code: 'sv', name: 'Svenska' },
-    { code: 'en', name: 'English' },
-    { code: 'ar', name: 'العربية' },
-  ];
-
-  const membersLabel = {
-    sv: 'Medlemsområde',
-    en: 'Members Area',
-    ar: 'منطقة الأعضاء'
-  };
-
-  const myPagesLabel = {
-    sv: 'Mina Sidor',
-    en: 'My Pages',
-    ar: 'صفحاتي'
-  };
-
-  const isActive = (path) => location.pathname === path;
-
+export default function Header() {
+  const { pathname } = useLocation();
+  const { language, setLanguage, isRTL } = useLanguage();
+  const words = labels[language] || labels.sv;
+  const dir = isRTL ? 'rtl' : 'ltr';
+  const link = i => (
+    <Link key={paths[i]} to={paths[i]} aria-current={pathname === paths[i] ? 'page' : undefined}
+      className={'flex items-center min-h-12 rounded-lg px-4 font-semibold hover:bg-haggai-50 focus-visible:outline-offset-2 ' +
+        (pathname === paths[i] ? 'bg-haggai-100 underline underline-offset-4' : '')}>
+      {words[i]}
+    </Link>
+  );
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-cream-50/95 backdrop-blur-md border-b border-cream-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className={`flex items-center justify-between h-20 ${isRTL ? 'flex-row-reverse' : ''}`}>
-          {/* Logo */}
-          <Link to="/" className={`flex items-center group`}>
-            <img 
-              src="/haggai-logo.png" 
-              alt="Haggai International" 
-              className="h-14 w-auto object-contain"
-            />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className={`hidden lg:flex items-center space-x-1 ${isRTL ? 'space-x-reverse' : ''}`}>
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                  isActive(link.path)
-                    ? 'bg-haggai text-cream-50'
-                    : 'text-stone-700 hover:bg-haggai-50 hover:text-haggai'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            
-            {/* Settings Menu (Language + Member Areas) */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="ml-2 text-stone-700 hover:bg-haggai-50">
-                  <Settings className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="bg-white min-w-[160px]">
-                {languages.map((lang) => (
-                  <DropdownMenuItem
-                    key={lang.code}
-                    onClick={() => setLanguage(lang.code)}
-                    className={`cursor-pointer ${language === lang.code ? 'bg-haggai-50' : ''}`}
-                  >
-                    <Globe className="h-4 w-4 mr-2" />
-                    {lang.name}
-                  </DropdownMenuItem>
-                ))}
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link to="/mina-sidor" className="cursor-pointer">
-                    <User className="h-4 w-4 mr-2" />
-                    {myPagesLabel[language]}
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/medlemmar" className="cursor-pointer">
-                    <Users className="h-4 w-4 mr-2" />
-                    {membersLabel[language]}
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </nav>
-
-          {/* Mobile Menu Button */}
-          <div className={`lg:hidden flex items-center space-x-2 ${isRTL ? 'space-x-reverse' : ''}`}>
-            {/* Mobile Settings Menu */}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="text-stone-700">
-                  <Settings className="h-5 w-5" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="bg-white min-w-[160px]">
-                {languages.map((lang) => (
-                  <DropdownMenuItem
-                    key={lang.code}
-                    onClick={() => setLanguage(lang.code)}
-                    className={`cursor-pointer ${language === lang.code ? 'bg-haggai-50' : ''}`}
-                  >
-                    <Globe className="h-4 w-4 mr-2" />
-                    {lang.name}
-                  </DropdownMenuItem>
-                ))}
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link to="/mina-sidor" className="cursor-pointer">
-                    <User className="h-4 w-4 mr-2" />
-                    {myPagesLabel[language]}
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/medlemmar" className="cursor-pointer">
-                    <Users className="h-4 w-4 mr-2" />
-                    {membersLabel[language]}
-                  </Link>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            
-            <Button
-              variant="ghost"
-              size="icon"
-              className="text-stone-700"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </Button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <nav className="lg:hidden py-4 border-t border-cream-200">
-            <div className="flex flex-col space-y-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setIsMenuOpen(false)}
-                  className={`px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${isRTL ? 'text-right' : ''} ${
-                    isActive(link.path)
-                      ? 'bg-haggai text-cream-50'
-                      : 'text-stone-700 hover:bg-haggai-50'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </nav>
-        )}
-      </div>
+    <header dir={dir} className="fixed inset-x-0 top-0 z-50 border-b bg-white text-haggai">
+      <nav className="max-w-7xl mx-auto flex h-20 items-center gap-1 px-3 sm:px-6 lg:gap-3 text-lg">
+        <Link to="/" aria-label={words[9]} className="flex-1 min-w-0">
+          <img src="/haggai-logo.png" alt="Haggai International" className="w-40 max-w-full max-h-14 object-contain" />
+        </Link>
+        <div className="hidden lg:flex">{[0,1,2,3].map(link)}</div>
+        <DropdownMenu dir={dir}>
+          <DropdownMenuTrigger aria-label={words[11]} className="flex gap-1 items-center justify-center min-h-12 min-w-12 px-2 uppercase font-semibold text-base">
+            <Globe size={18} aria-hidden />{language}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {Object.entries({sv:'Svenska', en:'English', ar:'العربية'}).map(([code,name]) =>
+              <DropdownMenuItem key={code} lang={code} className="min-h-12 px-4 text-lg" onSelect={() => setLanguage(code)}>{name}</DropdownMenuItem>)}
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <DropdownMenu dir={dir}>
+          <DropdownMenuTrigger className="flex items-center gap-2 min-h-12 px-3 rounded-xl text-white bg-haggai font-semibold">
+            <Menu size={21} aria-hidden />{words[10]}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" sideOffset={10} className="w-80 max-w-[94vw] max-h-[75dvh] overflow-y-auto p-2 text-haggai">
+            {paths.map((path,i) => <DropdownMenuItem key={path} asChild className="text-lg cursor-pointer">{link(i)}</DropdownMenuItem>)}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </nav>
     </header>
   );
-};
-
-export default Header;
+}
