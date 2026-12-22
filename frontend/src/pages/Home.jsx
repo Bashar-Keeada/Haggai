@@ -69,51 +69,37 @@ const Home = () => {
     };
   });
 
+  const copy = ({
+    sv: ['Väx som ledare', 'i din kyrka', 'Möt ledare från andra samfund. Lär dig att leda och tjäna med Jesus som förebild.', 'Upptäck utbildningen','Se kalendern','Mina sidor','Bli medlem','Vi samlar kristna ledare från olika samfund för utbildning och gemenskap.'],
+    en: ['Grow as a leader','in your church','Meet leaders across denominations. Learn to lead and serve by following Jesus’ example.','Explore training','View calendar','My pages','Join us','We bring Christian leaders from different churches together for training and fellowship.'],
+    ar: ['تطوّر كقائد','في كنيستك','تعرّف على قادة من طوائف مختلفة وتعلّم كيف تقود وتخدم على مثال يسوع.','اكتشف التدريب','عرض التقويم','صفحتي','انضم إلينا','نجمع قادة مسيحيين من طوائف مختلفة للتدريب والشركة.']
+  })[language];
+
   return (
-    <div className={`min-h-screen ${isRTL ? 'rtl' : 'ltr'}`}>
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center bg-gradient-to-br from-haggai-50 via-cream-50 to-cream-100">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className={`absolute top-20 ${isRTL ? 'left-10' : 'right-10'} w-72 h-72 bg-haggai-100/50 rounded-full blur-3xl`} />
-          <div className={`absolute bottom-20 ${isRTL ? 'right-10' : 'left-10'} w-96 h-96 bg-cream-300/40 rounded-full blur-3xl`} />
-        </div>
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
-          <div className={`max-w-3xl ${isRTL ? 'mr-auto text-right' : ''}`}>
-            <div className={`inline-flex items-center px-4 py-2 bg-haggai-100 rounded-full mb-8`}>
-              <span className="text-haggai text-sm font-medium">{t('home.badge')}</span>
-            </div>
-            
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-stone-800 leading-tight mb-6">
-              {t('home.heroTitle1')}
-              <span className="block text-haggai">{t('home.heroTitle2')}</span>
+    <div dir={isRTL ? 'rtl' : 'ltr'} className="min-h-screen text-lg break-words">
+      <section className="bg-cream-50 text-haggai">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 lg:py-20 grid lg:grid-cols-5 gap-5 sm:p-8 lg:gap-16 items-center">
+          <div className="lg:col-span-3">
+            <p className="font-bold mb-4">Haggai Sweden</p>
+            <h1 className="font-bold text-[clamp(2.4rem,6vw,5rem)] leading-[1.14]">
+              {copy[0]} <span className="block font-serif italic">{copy[1]}</span>
             </h1>
-            
-            <p className="text-xl text-stone-600 mb-10 leading-relaxed max-w-2xl">
-              {t('home.heroDescription')}
-            </p>
-            
-            <div className={`flex flex-col sm:flex-row gap-4 ${isRTL ? 'sm:flex-row-reverse' : ''}`}>
-              <Link to="/bli-medlem">
-                <Button size="lg" className={`bg-haggai hover:bg-haggai-light text-cream-50 px-8 py-6 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                  {t('home.becomeMember')}
-                  <ArrowRight className={`h-5 w-5 ${isRTL ? 'mr-2 rotate-180' : 'ml-2'}`} />
-                </Button>
-              </Link>
-              <Link to="/leader-experience">
-                <Button variant="outline" size="lg" className="border-2 border-haggai text-haggai hover:bg-haggai hover:text-cream-50 px-8 py-6 text-lg rounded-xl">
-                  {language === 'sv' ? 'Haggai Leader Experience' : language === 'ar' ? 'تجربة هجاي للقيادة' : 'Haggai Leader Experience'}
-                </Button>
-              </Link>
-            </div>
+            <p className="mt-5 max-w-xl text-xl sm:text-2xl leading-relaxed text-stone-700">{copy[2]}</p>
+          </div>
+          <div className="lg:col-span-2 bg-haggai text-white rounded-3xl p-4 sm:p-7">
+            {['/leader-experience','/kalender','/mina-sidor','/bli-medlem'].map((path,i) =>
+              <Link key={path} to={path} className={'flex items-center justify-between gap-2 min-h-14 px-4 py-3 font-semibold text-lg sm:text-xl focus-visible:outline-offset-2 ' +
+                (i === 0 ? 'bg-cream-50 text-haggai hover:bg-white rounded-xl mb-2' : 'border-b border-white/25 last:border-0 hover:underline')}>
+                {copy[i+3]}<ArrowRight aria-hidden className={'shrink-0 ' + (isRTL ? 'rotate-180' : '')} />
+              </Link>)}
           </div>
         </div>
       </section>
 
       {/* Values Section */}
-      <section className="py-24 bg-white">
+      <section className="py-12 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`mb-16 ${isRTL ? 'text-right' : 'text-center'}`}>
+          <div className={`mb-8 lg:mb-12 ${isRTL ? 'text-right' : 'text-center'}`}>
             <h2 className="text-4xl font-bold text-stone-800 mb-4">{t('home.coreValues')}</h2>
             <p className="text-lg text-stone-600 max-w-2xl mx-auto">
               {t('home.coreValuesSubtitle')}
@@ -128,7 +114,7 @@ const Home = () => {
               { icon: Globe, title: t('home.impact'), desc: t('home.impactDesc') }
             ].map((value, index) => (
               <Card key={index} className="group border-0 shadow-lg hover:shadow-xl transition-all duration-300 bg-cream-50 hover:-translate-y-1">
-                <CardContent className={`p-8 ${isRTL ? 'text-right' : 'text-center'}`}>
+                <CardContent className={`p-5 sm:p-8 ${isRTL ? 'text-right' : 'text-center'}`}>
                   <div className={`w-16 h-16 mb-6 bg-haggai-100 rounded-2xl flex items-center justify-center group-hover:bg-haggai transition-colors duration-300 ${isRTL ? 'mr-0 ml-auto' : 'mx-auto'}`}>
                     <value.icon className="h-8 w-8 text-haggai group-hover:text-cream-50 transition-colors duration-300" />
                   </div>
@@ -142,18 +128,16 @@ const Home = () => {
       </section>
 
       {/* About Preview */}
-      <section className="py-24 bg-haggai-50">
+      <section className="py-12 lg:py-20 bg-haggai-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className={`grid lg:grid-cols-2 gap-16 items-center ${isRTL ? 'direction-rtl' : ''}`}>
             <div className={isRTL ? 'text-right order-1 lg:order-2' : ''}>
               <span className="text-haggai font-medium text-sm tracking-wider uppercase mb-4 block">{t('home.aboutTitle')}</span>
               <h2 className="text-4xl font-bold text-stone-800 mb-6">{t('home.aboutHeading')}</h2>
               <p className="text-lg text-stone-600 mb-6 leading-relaxed">
-                {t('home.aboutText1')}
+                {copy[7]}
               </p>
-              <p className="text-lg text-stone-600 mb-8 leading-relaxed">
-                {t('home.aboutText2')}
-              </p>
+              
               <Link to="/om-oss">
                 <Button variant="outline" className={`border-2 border-haggai text-haggai hover:bg-haggai hover:text-cream-50 rounded-xl px-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
                   {t('home.readMore')}
@@ -163,8 +147,8 @@ const Home = () => {
             </div>
             <div className={`relative ${isRTL ? 'order-2 lg:order-1' : ''}`}>
               <div className="absolute -inset-4 bg-haggai-100/50 rounded-3xl blur-2xl" />
-              <div className="relative bg-white rounded-3xl p-8 shadow-xl">
-                <div className="grid grid-cols-2 gap-6">
+              <div className="relative bg-white rounded-3xl p-5 sm:p-8 shadow-xl">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="text-center p-6 bg-haggai-50 rounded-2xl">
                     <span className="text-4xl font-bold text-haggai">50+</span>
                     <p className="text-stone-600 mt-2">{t('home.members')}</p>
@@ -189,7 +173,7 @@ const Home = () => {
       </section>
 
       {/* Upcoming Events */}
-      <section className="py-24 bg-white">
+      <section className="py-12 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className={`flex flex-col sm:flex-row justify-between items-start sm:items-center mb-12 ${isRTL ? 'sm:flex-row-reverse text-right' : ''}`}>
             <div>
@@ -217,7 +201,7 @@ const Home = () => {
                   </div>
                   <h3 className="text-xl font-semibold text-stone-800 mb-3 group-hover:text-haggai transition-colors">{event.title}</h3>
                   <p className="text-stone-600 mb-4 line-clamp-2">{event.description}</p>
-                  <div className={`flex items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <div className={`flex flex-wrap gap-3 items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
                     <span className="text-sm text-stone-500">{event.spotsLeft} {t('home.spotsLeft')}</span>
                     <Link to="/kalender">
                       <Button size="sm" className="bg-haggai hover:bg-haggai-light text-cream-50 rounded-lg">
@@ -234,9 +218,9 @@ const Home = () => {
 
       {/* Testimonials - Only show if there are testimonials */}
       {!loadingTestimonials && testimonials.length > 0 && (
-        <section className="py-24 bg-haggai-dark">
+        <section className="py-12 lg:py-20 bg-haggai-dark">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className={`mb-16 ${isRTL ? 'text-right' : 'text-center'}`}>
+            <div className={`mb-8 lg:mb-12 ${isRTL ? 'text-right' : 'text-center'}`}>
               <h2 className="text-4xl font-bold text-cream-50 mb-4">{t('home.testimonials')}</h2>
               <p className="text-haggai-200">{t('home.testimonialsSubtitle')}</p>
             </div>
@@ -244,7 +228,7 @@ const Home = () => {
             <div className="grid md:grid-cols-3 gap-8">
               {testimonials.slice(0, 3).map((testimonial) => (
                 <Card key={testimonial.id} className="bg-haggai-700/50 border-haggai-700 backdrop-blur">
-                  <CardContent className={`p-8 ${isRTL ? 'text-right' : ''}`}>
+                  <CardContent className={`p-5 sm:p-8 ${isRTL ? 'text-right' : ''}`}>
                     <div className={`text-haggai-200 text-4xl mb-4 ${isRTL ? 'text-right' : ''}`}>"</div>
                     <p className="text-cream-100 mb-6 leading-relaxed italic">{testimonial.quote}</p>
                     <div className={`border-t border-haggai-700 pt-4 flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
@@ -275,7 +259,7 @@ const Home = () => {
       )}
 
       {/* CTA Section */}
-      <section className="py-24 bg-haggai-50">
+      <section className="py-12 lg:py-20 bg-haggai-50">
         <div className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 ${isRTL ? 'text-right' : 'text-center'}`}>
           <h2 className="text-4xl font-bold text-stone-800 mb-6">
             {t('home.ctaTitle')}
@@ -285,13 +269,13 @@ const Home = () => {
           </p>
           <div className={`flex flex-col sm:flex-row gap-4 justify-center ${isRTL ? 'sm:flex-row-reverse' : ''}`}>
             <Link to="/bli-medlem">
-              <Button size="lg" className={`bg-haggai hover:bg-haggai-light text-cream-50 px-10 py-6 text-lg rounded-xl shadow-lg ${isRTL ? 'flex-row-reverse' : ''}`}>
+              <Button size="lg" className={`bg-haggai hover:bg-haggai-light text-cream-50 px-4 whitespace-normal h-auto py-4 text-lg rounded-xl shadow-lg ${isRTL ? 'flex-row-reverse' : ''}`}>
                 {t('home.becomeMemberToday')}
                 <ArrowRight className={`h-5 w-5 ${isRTL ? 'mr-2 rotate-180' : 'ml-2'}`} />
               </Button>
             </Link>
             <Link to="/kontakt">
-              <Button variant="outline" size="lg" className="border-2 border-stone-400 text-stone-700 hover:bg-stone-100 px-10 py-6 text-lg rounded-xl">
+              <Button variant="outline" size="lg" className="border-2 border-stone-400 text-stone-700 hover:bg-stone-100 px-4 whitespace-normal h-auto py-4 text-lg rounded-xl">
                 {t('home.contactUs')}
               </Button>
             </Link>
